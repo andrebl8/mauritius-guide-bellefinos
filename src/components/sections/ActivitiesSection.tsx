@@ -1,94 +1,64 @@
-
-interface Activity {
-  name: string
-  description: string
-  emoji: string
-}
-
-const activities: Activity[] = [
-  {
-    name: "Katamarantur",
-    description: "Katamaran med matservering innafor revet. Nyt en katamarantur med matservering inne i revet. Besøk: <a href='https://www.ileauxcerfsleisureisland.com/' target='_blank' rel='noopener noreferrer' class='mauritius-link'>ileauxcerfsleisureisland.com</a>",
-    emoji: "⛵"
-  },
-  {
-    name: "Bilutleie",
-    description: "Leie bil og kjøre rundt på øya. Å leie bil er en flott måte å utforske øya i ditt eget tempo.",
-    emoji: "🚗"
-  },
-  {
-    name: "Romsmaking",
-    description: "Romsmaking - kjøp flaskene med rom på supermarked (ikke den billigste). Mauritius er kjent for sin kvalitetsrom-produksjon.",
-    emoji: "🥃"
-  },
-  {
-    name: "Sega Show",
-    description: "Opplev en tradisjonell Sega-danseforestilling, den livlige musikk- og danseformen som er innfødt på Mauritius.",
-    emoji: "💃"
-  },
-  {
-    name: "Dyptvannsfiske",
-    description: "Dyptvannsfiske. Mauritius er et flott reisemål for entusiaster av dyptvannsfiske.",
-    emoji: "🎣"
-  },
-  {
-    name: "Dykking & Snorkling",
-    description: "Dykking, gå under vann med hodeklokke, eller snorkling. Utforsk den livlige undervannsverdenen rundt øya.",
-    emoji: "🤿"
-  },
-  {
-    name: "Table du Château",
-    description: "Et anbefalt sted for lunsj: <a href='https://www.tableduchateau.com/' target='_blank' rel='noopener noreferrer' class='mauritius-link'>tableduchateau.com</a>. Et anbefalt lunsjsted med utmerket mat.",
-    emoji: "🍽️"
-  },
-  {
-    name: "Resort Dagspass",
-    description: "Tilbring en dag på et av søsterhotellene i hovedstaden eller i nærheten. En flott måte å oppleve luksusfasiliteter.",
-    emoji: "🏨"
-  }
-]
+import { activities } from '@/data/activities'
+import { SectionLabel, TipBox } from '@/components/SectionLabel'
 
 export function ActivitiesSection() {
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <h2 className="text-3xl font-bold tracking-tight text-border">🏄‍♂️ Aktiviteter & Opplevelser</h2>
-        <p className="text-muted-foreground text-lg">
-          Fra vannaktiviteter til kulturelle opplevelser, Mauritius tilbyr et bredt spekter av ting å gjøre.
-          Her er noen anbefalte aktiviteter for å gjøre reisen din minneverdig.
+    <section id="aktiviteter" style={{ padding: '64px 0 40px', scrollMarginTop: 82 }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(20px,5vw,32px)' }}>
+        <SectionLabel text="03 — Aktiviteter" color="#2B3A7A" />
+        <h2
+          className="mrg-serif"
+          style={{ fontWeight: 600, fontSize: 'clamp(38px,5.5vw,64px)', lineHeight: 1.02, margin: '0 0 18px', maxWidth: '18ch' }}
+        >
+          Opplevelser &amp; aktiviteter
+        </h2>
+        <p style={{ fontSize: 18, lineHeight: 1.6, color: '#544E43', maxWidth: '62ch', margin: '0 0 40px' }}>
+          Fra vannaktiviteter til kulturelle opplevelser — her er favorittene som gjør reisen minneverdig.
         </p>
-      </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {activities.map((activity) => (
-          <div 
-            key={activity.name} 
-            className="mauritius-card hover:shadow-md hover:-translate-y-1"
-          >
-            <h3 className="font-semibold text-lg flex items-center">
-              {activity.emoji} <span className="ml-2">{activity.name}</span>
-            </h3>
-            {/* 
-              Using dangerouslySetInnerHTML to render HTML links in the description.
-              This is safe in this context because the content is hardcoded in the source,
-              but would be a security risk if the content came from user input or an untrusted API.
-            */}
-            <p 
-              className="text-sm text-muted-foreground mt-2"
-              dangerouslySetInnerHTML={{ __html: activity.description }}
-            ></p>
-          </div>
-        ))}
-      </div>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,300px),1fr))',
+            gap: 16,
+            alignItems: 'start',
+          }}
+        >
+          {activities.map((a) => (
+            <div
+              key={a.name}
+              className="mrg-card"
+              style={{ background: '#FCF9F3', border: '1px solid rgba(32,31,26,.14)', borderRadius: 3, padding: 24 }}
+            >
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 8 }}>
+                <span style={{ fontSize: 15 }}>{a.emoji}</span>
+                <h3 className="mrg-serif" style={{ margin: 0, fontWeight: 600, fontSize: 24, lineHeight: 1.08, color: '#201F1A' }}>
+                  {a.name}
+                </h3>
+              </div>
+              <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.62, color: '#5A5449' }}>{a.description}</p>
+              {a.url && (
+                <p style={{ margin: '10px 0 0', fontSize: 14 }}>
+                  <a href={a.url} target="_blank" rel="noopener" style={{ color: '#2B3A7A', fontWeight: 600 }}>
+                    {a.linkLabel} →
+                  </a>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
 
-      <div className="mt-8 p-6 bg-border/10 rounded-lg border border-border/30 relative overflow-hidden">
-        <div className="absolute top-2 right-3 text-2xl">💡</div>
-        <h3 className="font-semibold mb-2 text-lg text-border">Reisetips</h3>
-        <p className="text-muted-foreground">
-          Ikke bare bli på resortet ditt - utforsk øya! For hjelp med å bestille aktiviteter, 
-          kan du kontakte lokale turoperatører som Horizon Holidays: <a href="https://www.facebook.com/horizonholidays/" target="_blank" rel="noopener noreferrer" className="mauritius-link">horizonholidays - facebook</a>
-        </p>
+        <TipBox icon="💡" label="Reisetips" color="#2B3A7A" tint="rgba(43,58,122,.06)" border="rgba(43,58,122,.22)">
+          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.62, color: '#4A453B', maxWidth: '78ch' }}>
+            Ikke bare bli på resortet — utforsk øya! For hjelp med å bestille aktiviteter kan du kontakte lokale
+            turoperatører som{' '}
+            <a href="https://www.facebook.com/horizonholidays/" target="_blank" rel="noopener" style={{ color: '#2B3A7A', fontWeight: 600 }}>
+              Horizon Holidays
+            </a>
+            .
+          </p>
+        </TipBox>
       </div>
-    </div>
+    </section>
   )
 }

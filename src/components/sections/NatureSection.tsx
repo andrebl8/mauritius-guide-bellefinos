@@ -1,81 +1,63 @@
-
-interface Attraction {
-  name: string
-  description: string
-  emoji: string
-}
-
-const attractions: Attraction[] = [
-  {
-    name: "Chamarel",
-    description: "Se det unike fargede jordsmonnet og fossefallene. De syv fargede jordsmonnet er et naturfenomen med sanddyner i syv forskjellige farger.",
-    emoji: "🌈"
-  },
-  {
-    name: "Black River Gorges nasjonalpark",
-    description: "Gode fotturer og sjanse til å se sjeldne dyrearter. Denne beskyttede skogen tilbyr turstier og er hjemmet til utrydningstruede fuglearter.",
-    emoji: "🌳"
-  },
-  {
-    name: "Grand Bassin",
-    description: "Hinduistisk hellig innsjø – imponerende statuer og rolig atmosfære. Også kjent som Ganga Talao, det er en hellig hinduistisk innsjø med templer og statuer.",
-    emoji: "🛕"
-  },
-  {
-    name: "Port Louis Marked",
-    description: "Markedet i Port Louis: Krydder, lokal mat og håndverk. Opplev den livlige atmosfæren i hovedstadens sentrale marked.",
-    emoji: "🛍️"
-  },
-  {
-    name: "L'Aventure du Sucre",
-    description: "Sukkermuseum: Lærerikt og interessant innblikk i øyas historie og sukkerproduksjon. Lær om øyas historie og sukkerproduksjon.",
-    emoji: "🏛️"
-  },
-  {
-    name: "Belle Mare",
-    description: "De fineste strendene på hele øyen. Dette er hvor mange av postkortbildene er tatt. Ta med en genser i lavsesong på grunn av vind.",
-    emoji: "🏖️"
-  },
-  {
-    name: "Le Morne",
-    description: "Ta turen opp til Le Morne for spektakulær utsikt. Dette UNESCO verdensarvstedet har historisk betydning og vakre utsikter.",
-    emoji: "🏔️"
-  }
-]
+import { attractions } from '@/data/attractions'
+import { SectionLabel, TipBox } from '@/components/SectionLabel'
+import { PhotoPlaceholder } from '@/components/PhotoPlaceholder'
 
 export function NatureSection() {
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <h2 className="text-3xl font-bold tracking-tight text-accent">🏞️ Natur & Kultur</h2>
-        <p className="text-muted-foreground text-lg">
-          Mauritius er kjent for sine vakre naturlandskap og rike kulturarv. 
-          Fra fargerike jordformasjoner til hellige innsjøer, er det mye å utforske.
-        </p>
-      </div>
+    <section id="natur" style={{ padding: '64px 0 40px', scrollMarginTop: 82 }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(20px,5vw,32px)' }}>
+        <SectionLabel text="02 — Natur & Kultur" color="#2F7B53" />
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {attractions.map((attraction) => (
-          <div 
-            key={attraction.name} 
-            className="mauritius-card hover:shadow-md hover:-translate-y-1"
-          >
-            <h3 className="font-semibold text-lg flex items-center">
-              {attraction.emoji} <span className="ml-2">{attraction.name}</span>
-            </h3>
-            <p className="text-sm text-muted-foreground mt-2">{attraction.description}</p>
+        <div className="mrg-natur-grid" style={{ marginBottom: 38 }}>
+          <div>
+            <h2
+              className="mrg-serif"
+              style={{ fontWeight: 600, fontSize: 'clamp(38px,5.5vw,64px)', lineHeight: 1.02, margin: '0 0 18px', maxWidth: '16ch' }}
+            >
+              Fra fargede jorder til hellige innsjøer
+            </h2>
+            <p style={{ fontSize: 18, lineHeight: 1.6, color: '#544E43', maxWidth: '52ch', margin: 0 }}>
+              Mauritius er kjent for sine vakre naturlandskap og rike kulturarv. Det er mye å utforske — her er
+              høydepunktene.
+            </p>
           </div>
-        ))}
-      </div>
+          <div style={{ height: 260, borderRadius: 4, overflow: 'hidden' }}>
+            <PhotoPlaceholder tone="natur" alt="Chamarel, det fargede jordsmonnet" label="Chamarel, Mauritius" />
+          </div>
+        </div>
 
-      <div className="mt-8 p-6 bg-accent/10 rounded-lg border border-accent/30 relative overflow-hidden">
-        <div className="absolute top-2 right-3 text-2xl">💡</div>
-        <h3 className="font-semibold mb-2 text-lg text-accent">Kulturtips</h3>
-        <p className="text-muted-foreground">
-          Når du besøker templer som Grand Bassin, kle deg anstendig av respekt for lokale skikker. 
-          Det kulturelle mangfoldet på Mauritius gjenspeiles i festivalene, matkulturen og religiøse steder.
-        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,300px),1fr))',
+            gap: 16,
+            alignItems: 'start',
+          }}
+        >
+          {attractions.map((a) => (
+            <div
+              key={a.name}
+              className="mrg-card"
+              style={{ background: '#FCF9F3', border: '1px solid rgba(32,31,26,.14)', borderRadius: 3, padding: 24 }}
+            >
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 8 }}>
+                <span style={{ fontSize: 15 }}>{a.emoji}</span>
+                <h3 className="mrg-serif" style={{ margin: 0, fontWeight: 600, fontSize: 24, lineHeight: 1.08, color: '#201F1A' }}>
+                  {a.name}
+                </h3>
+              </div>
+              <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.62, color: '#5A5449' }}>{a.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <TipBox icon="💡" label="Kulturtips" color="#2F7B53" tint="rgba(47,123,83,.07)" border="rgba(47,123,83,.24)">
+          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.62, color: '#4A453B', maxWidth: '78ch' }}>
+            Når du besøker templer som Grand Bassin, kle deg anstendig av respekt for lokale skikker. Det kulturelle
+            mangfoldet på Mauritius gjenspeiles i festivalene, matkulturen og de religiøse stedene.
+          </p>
+        </TipBox>
       </div>
-    </div>
+    </section>
   )
 }
