@@ -9,6 +9,7 @@ import { NatureSection } from '@/components/sections/NatureSection'
 import { ActivitiesSection } from '@/components/sections/ActivitiesSection'
 import { HotelSection } from '@/components/sections/HotelSection'
 import { SeasonalSection } from '@/components/sections/SeasonalSection'
+import { PhraseSection } from '@/components/sections/PhraseSection'
 import { useActiveSection } from '@/hooks/useActiveSection'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
       <ActivitiesSection />
       <HotelSection />
       <SeasonalSection />
+      <PhraseSection />
       <Footer />
     </div>
   )
