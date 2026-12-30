@@ -37,7 +37,9 @@ export const activities: Activity[] = [
   {
     name: 'Dykking & snorkling',
     emoji: '🤿',
-    description: 'Utforsk den livlige undervannsverdenen rundt øya — dykking, undervannsklokke eller snorkling.',
+    description: 'Utforsk den livlige undervannsverdenen rundt øya — dykking, undervannsklokke eller snorkling. For dykking anbefaler vi Crystal Divers i Bain Boeuf ved Grand Baie, tlf. +230 5803 3263.',
+    linkLabel: 'crystaldiversmu.com',
+    url: 'https://crystaldiversmu.com/',
   },
   {
     name: 'Table du Château',
