@@ -1,4 +1,5 @@
 import { attractions } from '@/data/attractions'
+import { chamarelPhoto } from '@/data/photos'
 import { SectionLabel, TipBox } from '@/components/SectionLabel'
 import { PhotoPlaceholder } from '@/components/PhotoPlaceholder'
 
@@ -22,7 +23,7 @@ export function NatureSection() {
             </p>
           </div>
           <div style={{ height: 260, borderRadius: 4, overflow: 'hidden' }}>
-            <PhotoPlaceholder tone="natur" alt="Chamarel, det fargede jordsmonnet" label="Chamarel, Mauritius" />
+            <PhotoPlaceholder photo={chamarelPhoto} tone="natur" alt="Chamarel, det fargede jordsmonnet" label="Chamarel, Mauritius" />
           </div>
         </div>
 

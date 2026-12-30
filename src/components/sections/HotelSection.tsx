@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { hotels } from '@/data/hotels'
+import { hotelPhotos } from '@/data/photos'
 import { SectionLabel } from '@/components/SectionLabel'
 import { PhotoPlaceholder } from '@/components/PhotoPlaceholder'
 
@@ -53,7 +54,7 @@ export function HotelSection() {
         <div className="mrg-hotel-grid">
           <div className="mrg-hotel-left">
             <div style={{ height: 320, borderRadius: 4, overflow: 'hidden', marginBottom: 22 }}>
-              <PhotoPlaceholder tone="hotel" alt={hotel.name} label={hotel.name} />
+              <PhotoPlaceholder photo={hotelPhotos[hotel.id]} tone="hotel" alt={hotel.name} label={hotel.name} />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
               <span style={{ color: '#BE8A2C', fontSize: 15, letterSpacing: 2 }}>{starStr(hotel.stars)}</span>

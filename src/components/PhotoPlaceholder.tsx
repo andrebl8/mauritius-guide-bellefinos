@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import type { Photo } from '@/data/photos'
 
 type Tone = 'hero' | 'natur' | 'hotel'
 
@@ -9,21 +10,30 @@ const GRADIENTS: Record<Tone, string> = {
 }
 
 interface PhotoPlaceholderProps {
-  src?: string
+  photo?: Photo
   alt: string
   label: string
   tone: Tone
   style?: CSSProperties
 }
 
-export function PhotoPlaceholder({ src, alt, label, tone, style }: PhotoPlaceholderProps) {
-  if (src) {
+export function PhotoPlaceholder({ photo, alt, label, tone, style }: PhotoPlaceholderProps) {
+  if (photo) {
     return (
-      <img
-        src={src}
-        alt={alt}
-        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style }}
-      />
+      <div style={{ position: 'relative', width: '100%', height: '100%', ...style }}>
+        <img src={photo.src} alt={photo.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <div className="mrg-photo-credit">
+          {photo.caption && <>{photo.caption} · </>}
+          Foto:{' '}
+          <a href={photo.authorUrl} target="_blank" rel="noopener">
+            {photo.author}
+          </a>{' '}
+          /{' '}
+          <a href={photo.licenseUrl} target="_blank" rel="noopener">
+            {photo.license}
+          </a>
+        </div>
+      </div>
     )
   }
 

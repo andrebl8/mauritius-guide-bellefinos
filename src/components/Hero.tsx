@@ -1,3 +1,4 @@
+import { heroPhoto } from '@/data/photos'
 import { PhotoPlaceholder } from './PhotoPlaceholder'
 
 export function Hero() {
@@ -13,7 +14,7 @@ export function Hero() {
       }}
     >
       <div style={{ position: 'absolute', inset: 0 }}>
-        <PhotoPlaceholder tone="hero" alt="Lagunen ved Belle Mare" label="Belle Mare, Mauritius" />
+        <PhotoPlaceholder photo={heroPhoto} tone="hero" alt="Lagunen ved Belle Mare" label="Belle Mare, Mauritius" />
       </div>
       <div
         style={{

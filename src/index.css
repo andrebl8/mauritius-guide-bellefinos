@@ -95,6 +95,22 @@ a {
   gap: 8px;
 }
 
+.mrg-photo-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 3px 8px;
+  background: rgba(10, 20, 45, 0.55);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.mrg-photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ---- responsive layout collapses (mirrors the 760px break in the design) ---- */
 
 .mrg-fact-grid {
