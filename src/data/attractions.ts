@@ -11,6 +11,8 @@ export const attractions: Attraction[] = [
     name: 'Chamarel',
     emoji: '🌈',
     description: 'Det unike fargede jordsmonnet og fossefallene — sanddyner i syv forskjellige farger, et ekte naturfenomen.',
+    linkLabel: 'Chamarel i Google Maps',
+    url: 'https://maps.app.goo.gl/r2kqjPcfXnu7WR8a9',
   },
   {
     name: 'Black River Gorges',
