@@ -23,6 +23,8 @@ export const attractions: Attraction[] = [
     name: 'Grand Bassin',
     emoji: '🛕',
     description: 'Også kjent som Ganga Talao — en hellig hinduistisk innsjø med imponerende templer, statuer og rolig atmosfære.',
+    linkLabel: 'Grand Bassin i Google Maps',
+    url: 'https://maps.app.goo.gl/a77bbxrTdtKMj7EG8',
   },
   {
     name: 'Port Louis Marked',
