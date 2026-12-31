@@ -30,6 +30,13 @@ export const attractions: Attraction[] = [
     url: 'https://maps.app.goo.gl/4Mm79t91d1LjJx9N6',
   },
   {
+    name: 'Caudan Waterfront',
+    emoji: '⚓',
+    description: 'Havnepromenaden i Port Louis — bra for shopping, barer og mat, med egen food court.',
+    linkLabel: 'Caudan Waterfront i Google Maps',
+    url: 'https://maps.app.goo.gl/ZQU1sw8N3HyF2DLE7',
+  },
+  {
     name: "L'Aventure du Sucre",
     emoji: '🏛️',
     description: 'Sukkermuseum med lærerikt innblikk i øyas historie og sukkerproduksjon.',
