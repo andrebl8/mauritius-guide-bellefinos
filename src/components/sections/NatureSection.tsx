@@ -48,13 +48,18 @@ export function NatureSection() {
                 </h3>
               </div>
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.62, color: '#5A5449' }}>{a.description}</p>
-              {a.url && (
-                <p style={{ margin: '10px 0 0', fontSize: 14 }}>
-                  <a href={a.url} target="_blank" rel="noopener" style={{ color: '#2F7B53', fontWeight: 600 }}>
-                    {a.linkLabel} →
-                  </a>
+              {a.warning && (
+                <p style={{ margin: '10px 0 0', fontSize: 14.5, lineHeight: 1.62, fontWeight: 600, color: '#C0473A' }}>
+                  ⚠️ {a.warning}
                 </p>
               )}
+              {a.links?.map((link) => (
+                <p key={link.url} style={{ margin: '10px 0 0', fontSize: 14 }}>
+                  <a href={link.url} target="_blank" rel="noopener" style={{ color: '#2F7B53', fontWeight: 600 }}>
+                    {link.label} →
+                  </a>
+                </p>
+              ))}
             </div>
           ))}
         </div>

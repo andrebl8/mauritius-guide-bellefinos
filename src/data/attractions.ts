@@ -2,8 +2,9 @@ export interface Attraction {
   name: string
   emoji: string
   description: string
-  linkLabel?: string
-  url?: string
+  /** Practical warning, shown highlighted on the card */
+  warning?: string
+  links?: { label: string; url: string }[]
 }
 
 export const attractions: Attraction[] = [
@@ -11,8 +12,7 @@ export const attractions: Attraction[] = [
     name: 'Chamarel',
     emoji: '🌈',
     description: 'Det unike fargede jordsmonnet og fossefallene — sanddyner i syv forskjellige farger, et ekte naturfenomen.',
-    linkLabel: 'Chamarel i Google Maps',
-    url: 'https://maps.app.goo.gl/r2kqjPcfXnu7WR8a9',
+    links: [{ label: 'Chamarel i Google Maps', url: 'https://maps.app.goo.gl/r2kqjPcfXnu7WR8a9' }],
   },
   {
     name: 'Black River Gorges',
@@ -23,22 +23,23 @@ export const attractions: Attraction[] = [
     name: 'Grand Bassin',
     emoji: '🛕',
     description: 'Også kjent som Ganga Talao — en hellig hinduistisk innsjø med imponerende templer, statuer og rolig atmosfære.',
-    linkLabel: 'Grand Bassin i Google Maps',
-    url: 'https://maps.app.goo.gl/a77bbxrTdtKMj7EG8',
+    links: [{ label: 'Grand Bassin i Google Maps', url: 'https://maps.app.goo.gl/a77bbxrTdtKMj7EG8' }],
   },
   {
     name: 'Port Louis Marked',
     emoji: '🛍️',
     description: 'Krydder, lokal mat og håndverk. Opplev den livlige atmosfæren i hovedstadens sentrale marked. Etterpå er restauranten Wapalapam La Place i Sir William Newton Street et fint sted å slappe av.',
-    linkLabel: 'Wapalapam La Place i Google Maps',
-    url: 'https://maps.app.goo.gl/4Mm79t91d1LjJx9N6',
+    warning: 'Pass på lommetyver, og prut alltid på prisen.',
+    links: [
+      { label: 'Markedet i Google Maps', url: 'https://maps.app.goo.gl/yAbGmAmcHHXPTCgr9' },
+      { label: 'Wapalapam La Place i Google Maps', url: 'https://maps.app.goo.gl/4Mm79t91d1LjJx9N6' },
+    ],
   },
   {
     name: 'Caudan Waterfront',
     emoji: '⚓',
     description: 'Havnepromenaden i Port Louis — bra for shopping, barer og mat, med egen food court.',
-    linkLabel: 'Caudan Waterfront i Google Maps',
-    url: 'https://maps.app.goo.gl/ZQU1sw8N3HyF2DLE7',
+    links: [{ label: 'Caudan Waterfront i Google Maps', url: 'https://maps.app.goo.gl/ZQU1sw8N3HyF2DLE7' }],
   },
   {
     name: "L'Aventure du Sucre",
