@@ -2,6 +2,8 @@ export interface Attraction {
   name: string
   emoji: string
   description: string
+  linkLabel?: string
+  url?: string
 }
 
 export const attractions: Attraction[] = [
@@ -23,7 +25,9 @@ export const attractions: Attraction[] = [
   {
     name: 'Port Louis Marked',
     emoji: '🛍️',
-    description: 'Krydder, lokal mat og håndverk. Opplev den livlige atmosfæren i hovedstadens sentrale marked.',
+    description: 'Krydder, lokal mat og håndverk. Opplev den livlige atmosfæren i hovedstadens sentrale marked. Etterpå er restauranten Wapalapam La Place i Sir William Newton Street et fint sted å slappe av.',
+    linkLabel: 'Wapalapam La Place i Google Maps',
+    url: 'https://maps.app.goo.gl/4Mm79t91d1LjJx9N6',
   },
   {
     name: "L'Aventure du Sucre",
